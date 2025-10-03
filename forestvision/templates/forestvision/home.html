@@ -1,48 +1,225 @@
 {% extends 'forestvision/base.html' %}
+{% load static %}
 
 {% block title %}{{ page_title }}{% endblock %}
 
 {% block content %}
-<div class="max-w-7xl mx-auto px-4 py-12">
-    <!-- Hero Section -->
-    <div class="text-center mb-16">
-        <h1 class="text-5xl font-bold text-gray-900 mb-4">
-            Forest Vision
-        </h1>
-        <p class="text-xl text-gray-600 mb-8">
-            ML-Powered Football Analytics for Nottingham Forest FC
-        </p>
-        
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        {% if forest and forest.logo_url %}
+        <img src="{{ forest.logo_url }}" alt="{{ forest.name }}" class="hero-logo">
+        {% endif %}
+        <h1 class="hero-title">Forest Vision</h1>
+        <p class="hero-subtitle">ML-Powered Football Analytics for Nottingham Forest FC</p>
         {% if forest %}
-        <div class="inline-block bg-white p-6 rounded-lg shadow-md">
-            {% if forest.logo_url %}
-            <img src="{{ forest.logo_url }}" alt="{{ forest.name }}" class="w-24 h-24 mx-auto mb-4">
-            {% endif %}
-            <h2 class="text-2xl font-bold text-forest-red">{{ forest.name }}</h2>
-            <p class="text-gray-600">{{ forest.city }}, {{ forest.country }}</p>
+        <div style="margin-top: 1.5rem;">
+            <h2 style="font-size: 1.75rem; margin-bottom: 0.5rem;">{{ forest.name }}</h2>
+            <p style="opacity: 0.9;">{{ forest.city }}, {{ forest.country }}</p>
         </div>
         {% endif %}
     </div>
-    
-    <!-- Feature Cards -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="bg-white p-6 rounded-lg shadow-md">
-            <div class="text-4xl mb-4">📊</div>
-            <h3 class="text-xl font-bold mb-2">Performance Analysis</h3>
-            <p class="text-gray-600">Advanced metrics and player performance tracking</p>
+</section>
+
+<!-- Feature Cards -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Platform Features</h2>
+            <div class="section-divider"></div>
         </div>
         
-        <div class="bg-white p-6 rounded-lg shadow-md">
-            <div class="text-4xl mb-4">🎯</div>
-            <h3 class="text-xl font-bold mb-2">Match Predictions</h3>
-            <p class="text-gray-600">AI-powered match outcome forecasting</p>
-        </div>
-        
-        <div class="bg-white p-6 rounded-lg shadow-md">
-            <div class="text-4xl mb-4">🔍</div>
-            <h3 class="text-xl font-bold mb-2">Opposition Analysis</h3>
-            <p class="text-gray-600">Tactical insights and weakness identification</p>
+        <div class="grid grid-cols-3">
+            <div class="card feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Performance Analysis</h3>
+                <p class="text-medium-gray">Advanced metrics and player performance tracking powered by machine learning</p>
+            </div>
+            
+            <div class="card feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Match Predictions</h3>
+                <p class="text-medium-gray">AI-powered match outcome forecasting with detailed probability analysis</p>
+            </div>
+            
+            <div class="card feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>Opposition Analysis</h3>
+                <p class="text-medium-gray">Tactical insights and weakness identification for upcoming opponents</p>
+            </div>
         </div>
     </div>
-</div>
+</section>
+
+<!-- Live Matches Widget -->
+<section class="section" style="background-color: white; padding: 3rem 0;">
+    <div class="container">
+        <div class="widget-container">
+            <div class="widget-header">
+                <h2 class="widget-title">⚽ Live Matches & Fixtures</h2>
+            </div>
+            <div class="widget-body">
+                <!-- API-Football Livescore/Games Widget -->
+                <div id="wg-api-football-games"
+                     data-host="v3.football.api-sports.io"
+                     data-key="YOUR_API_KEY_HERE"
+                     data-date=""
+                     data-league="39"
+                     data-season="2024"
+                     data-theme=""
+                     data-refresh="15"
+                     data-show-toolbar="true"
+                     data-show-errors="false"
+                     data-show-logos="true"
+                     data-modal-game="true"
+                     data-modal-standings="true"
+                     data-modal-show-logos="true">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Premier League Standings Widget -->
+<section class="section">
+    <div class="container">
+        <div class="grid grid-cols-2">
+            <!-- Standings Widget -->
+            <div class="widget-container">
+                <div class="widget-header">
+                    <h2 class="widget-title">📋 Premier League Table</h2>
+                </div>
+                <div class="widget-body">
+                    <!-- API-Football Standings Widget -->
+                    <div id="wg-api-football-standings"
+                         data-host="v3.football.api-sports.io"
+                         data-key="be8a91d1f4bcfce58c1f62ec4682ac0c"
+                         data-league="39"
+                         data-season="2023"
+                         data-theme=""
+                         data-show-errors="false"
+                         data-show-logos="true">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Nottingham Forest Specific Fixtures -->
+            <div class="widget-container">
+                <div class="widget-header">
+                    <h2 class="widget-title">🌲 Nottingham Forest Fixtures</h2>
+                </div>
+                <div class="widget-body">
+                    <!-- API-Football Games Widget filtered for Nottingham Forest -->
+                    <div id="wg-api-football-games-forest"
+                         data-host="v3.football.api-sports.io"
+                         data-key="YOUR_API_KEY_HERE"
+                         data-team="65"
+                         data-league="39"
+                         data-season="2024"
+                         data-theme=""
+                         data-refresh="15"
+                         data-show-toolbar="false"
+                         data-show-errors="false"
+                         data-show-logos="true"
+                         data-modal-game="true"
+                         data-modal-show-logos="true">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Analytics Preview Section -->
+<section class="section" style="background: linear-gradient(135deg, var(--light-gray) 0%, white 100%);">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Advanced Analytics</h2>
+            <div class="section-divider"></div>
+            <p class="text-medium-gray">Machine learning insights and predictive models</p>
+        </div>
+        
+        <div class="grid grid-cols-3">
+            <div class="card">
+                <h4 class="text-forest-red mb-2">Player Performance</h4>
+                <p class="text-medium-gray">Track individual player metrics, form trends, and AI-generated performance predictions for upcoming matches.</p>
+            </div>
+            
+            <div class="card">
+                <h4 class="text-forest-red mb-2">Tactical Analysis</h4>
+                <p class="text-medium-gray">Automated opposition analysis identifying defensive weaknesses and optimal attacking strategies.</p>
+            </div>
+            
+            <div class="card">
+                <h4 class="text-forest-red mb-2">Transfer Targets</h4>
+                <p class="text-medium-gray">ML-powered scouting system to identify undervalued players who fit Forest's tactical system.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Showcase -->
+<section class="section">
+    <div class="container">
+        <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 3rem;">
+            <div style="text-align: center;">
+                <div style="font-size: 3rem; font-weight: 700; color: var(--forest-red); font-family: 'Roboto Mono', monospace;">180+</div>
+                <div style="color: var(--medium-gray); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 1px;">Leagues Covered</div>
+            </div>
+            
+            <div style="text-align: center;">
+                <div style="font-size: 3rem; font-weight: 700; color: var(--forest-red); font-family: 'Roboto Mono', monospace;">15s</div>
+                <div style="color: var(--medium-gray); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 1px;">Live Updates</div>
+            </div>
+            
+            <div style="text-align: center;">
+                <div style="font-size: 3rem; font-weight: 700; color: var(--forest-red); font-family: 'Roboto Mono', monospace;">5+</div>
+                <div style="color: var(--medium-gray); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 1px;">ML Models</div>
+            </div>
+            
+            <div style="text-align: center;">
+                <div style="font-size: 3rem; font-weight: 700; color: var(--forest-red); font-family: 'Roboto Mono', monospace;">1000+</div>
+                <div style="color: var(--medium-gray); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 1px;">Matches Analyzed</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="section" style="background-color: var(--light-gray);">
+    <div class="container text-center">
+        <h2 style="font-size: 2rem; margin-bottom: 1rem; color: var(--charcoal);">Ready to Dive Deeper?</h2>
+        <p style="font-size: 1.125rem; color: var(--medium-gray); margin-bottom: 2rem;">Explore detailed analytics, player insights, and ML-powered predictions</p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="#analytics" style="display: inline-block; padding: 0.75rem 2rem; background-color: var(--forest-red); color: white; border-radius: var(--radius-md); text-decoration: none; font-weight: 600; transition: all 0.2s;">
+                View Analytics
+            </a>
+            <a href="#players" style="display: inline-block; padding: 0.75rem 2rem; background-color: transparent; color: var(--forest-red); border: 2px solid var(--forest-red); border-radius: var(--radius-md); text-decoration: none; font-weight: 600; transition: all 0.2s;">
+                Browse Players
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<!-- API-Football Widgets Script -->
+<script 
+    type="module" 
+    src="https://widgets.api-sports.io/2.0.3/widgets.js">
+</script>
+
+<style>
+    /* Custom hover effects for navigation */
+    nav a:hover {
+        opacity: 0.8;
+    }
+    
+    /* Button hover effects */
+    section a:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+</style>
 {% endblock %}

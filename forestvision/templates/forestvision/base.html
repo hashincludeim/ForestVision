@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,47 +6,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Forest Vision{% endblock %}</title>
     
-    <!-- Tailwind CSS CDN (we'll customize later) -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&family=Roboto+Mono:wght@700&display=swap" rel="stylesheet">
     
     <!-- Custom CSS -->
-    <style>
-        :root {
-            --forest-red: #DD0000;
-            --forest-dark-red: #B30000;
-            --forest-white: #FFFFFF;
-            --charcoal: #212121;
-        }
-        
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-        }
-        
-        .bg-forest-red {
-            background-color: var(--forest-red);
-        }
-        
-        .text-forest-red {
-            color: var(--forest-red);
-        }
-    </style>
+    <link rel="stylesheet" href="{% static 'forestvision/css/main.css' %}">
     
     {% block extra_css %}{% endblock %}
 </head>
-<body class="bg-gray-50">
+<body>
     <!-- Navigation -->
-    <nav class="bg-forest-red text-white shadow-lg">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16">
-                <div class="flex items-center">
-                    <h1 class="text-2xl font-bold">🌲 Forest Vision</h1>
-                </div>
-                <div class="flex items-center space-x-4">
-                    <a href="/" class="hover:text-gray-200">Home</a>
-                    <a href="#" class="hover:text-gray-200">Matches</a>
-                    <a href="#" class="hover:text-gray-200">Players</a>
-                    <a href="#" class="hover:text-gray-200">Analytics</a>
-                </div>
+    <nav class="nav">
+        <div class="container nav-container">
+            <div class="nav-brand">
+                <span>🌲</span>
+                <span>Forest Vision</span>
+            </div>
+            <div class="nav-links">
+                <a href="{% url 'forestvision:home' %}" class="nav-link">Home</a>
+                <a href="#matches" class="nav-link">Matches</a>
+                <a href="#players" class="nav-link">Players</a>
+                <a href="#analytics" class="nav-link">Analytics</a>
             </div>
         </div>
     </nav>
@@ -56,9 +39,11 @@
     </main>
     
     <!-- Footer -->
-    <footer class="bg-gray-900 text-white mt-12 py-8">
-        <div class="max-w-7xl mx-auto px-4 text-center">
-            <p>&copy; 2024 Forest Vision. Advanced Football Analytics Platform.</p>
+    <footer class="footer">
+        <div class="container text-center">
+            <p style="margin-bottom: 0.5rem; font-weight: 600;">🌲 Forest Vision</p>
+            <p class="text-medium-gray" style="margin: 0;">ML-Powered Football Analytics Platform</p>
+            <p class="text-medium-gray" style="margin-top: 1rem; font-size: 0.875rem;">&copy; 2024 Forest Vision. All rights reserved.</p>
         </div>
     </footer>
     
