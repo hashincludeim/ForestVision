@@ -1,0 +1,48 @@
+{% extends 'forestvision/base.html' %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-12">
+    <!-- Hero Section -->
+    <div class="text-center mb-16">
+        <h1 class="text-5xl font-bold text-gray-900 mb-4">
+            Forest Vision
+        </h1>
+        <p class="text-xl text-gray-600 mb-8">
+            ML-Powered Football Analytics for Nottingham Forest FC
+        </p>
+        
+        {% if forest %}
+        <div class="inline-block bg-white p-6 rounded-lg shadow-md">
+            {% if forest.logo_url %}
+            <img src="{{ forest.logo_url }}" alt="{{ forest.name }}" class="w-24 h-24 mx-auto mb-4">
+            {% endif %}
+            <h2 class="text-2xl font-bold text-forest-red">{{ forest.name }}</h2>
+            <p class="text-gray-600">{{ forest.city }}, {{ forest.country }}</p>
+        </div>
+        {% endif %}
+    </div>
+    
+    <!-- Feature Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <div class="text-4xl mb-4">📊</div>
+            <h3 class="text-xl font-bold mb-2">Performance Analysis</h3>
+            <p class="text-gray-600">Advanced metrics and player performance tracking</p>
+        </div>
+        
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <div class="text-4xl mb-4">🎯</div>
+            <h3 class="text-xl font-bold mb-2">Match Predictions</h3>
+            <p class="text-gray-600">AI-powered match outcome forecasting</p>
+        </div>
+        
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <div class="text-4xl mb-4">🔍</div>
+            <h3 class="text-xl font-bold mb-2">Opposition Analysis</h3>
+            <p class="text-gray-600">Tactical insights and weakness identification</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
